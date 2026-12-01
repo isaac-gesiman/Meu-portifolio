@@ -1,5 +1,5 @@
 /**
- * Isaac Gesiman Portfolio - JavaScript
+ * Isaac Rodrigues de Medeiros - Portfólio
  * GSAP Animations: Text Scramble, Typewriter, Decoded, NeonSign
  */
 
@@ -14,10 +14,12 @@
   // =============================================
   // Configuration
   // =============================================
+  const REDUCE_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
   const CONFIG = {
     hero: {
-      titleText: 'Isaac Gesiman',
-      subtitleText: 'Desenvolvedor Front-End & Full Stack | Criando experiências digitais incríveis'
+      titleText: 'Isaac Rodrigues de Medeiros',
+      subtitleText: 'Crio sites e automações para pequenos negócios em Mossoró, com entrega rápida e comunicação clara.'
     },
     animation: {
       fadeInDuration: 1,
@@ -60,7 +62,7 @@
 
     chars.forEach((char, index) => {
       const originalChar = char.dataset.char || ' ';
-      const delay = index * 0.08;
+      const delay = REDUCE_MOTION ? 0 : index * 0.035;
 
       // Sequence: fade in → scramble → settle
       const tl = gsap.timeline({ delay: delay });
@@ -100,7 +102,7 @@
       const wordChars = word.split('').map(char =>
         `<span class="word-char" data-char="${char}">${char}</span>`
       ).join('');
-      subtitleHTML += `<span class="word" style="opacity: 0; display: inline-block; margin-right: 0.3em;">${wordChars}</span>`;
+      subtitleHTML += `<span class="word" style="opacity: 0; display: inline-block;">${wordChars}</span> `;
     });
 
     heroSubtitle.innerHTML = subtitleHTML;
@@ -109,7 +111,7 @@
     const words = heroSubtitle.querySelectorAll('.word');
 
     words.forEach((word, index) => {
-      const delay = 1.5 + (index * 0.15);
+      const delay = REDUCE_MOTION ? 0 : 0.7 + (index * 0.06);
       const charsInWord = word.querySelectorAll('.word-char');
 
       // Fade in the word container
@@ -123,7 +125,7 @@
       // Stagger reveal each character with scramble
       charsInWord.forEach((charEl, charIndex) => {
         const originalChar = charEl.dataset.char;
-        const charDelay = delay + (charIndex * 0.03);
+        const charDelay = delay + (charIndex * 0.012);
 
         gsap.to(charEl, {
           opacity: 1,
@@ -151,22 +153,24 @@
       });
     });
 
-    // Floating animation for hero image
-    gsap.to('.hero-image', {
-      y: -12,
-      duration: 3,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-      delay: 2
-    });
+    // Floating animation for hero image (desligada com movimento reduzido)
+    if (!REDUCE_MOTION) {
+      gsap.to('.hero-image', {
+        y: -12,
+        duration: 3,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay: 0.8
+      });
+    }
 
     // Hero CTA animation
     gsap.to('.hero-cta', {
       opacity: 1,
       y: 0,
-      duration: 0.8,
-      delay: 2.5,
+      duration: REDUCE_MOTION ? 0.01 : 0.6,
+      delay: REDUCE_MOTION ? 0 : 1.6,
       ease: 'power2.out'
     });
   }
@@ -182,7 +186,7 @@
       gsap.fromTo(el,
         {
           opacity: 0,
-          y: 40
+          y: REDUCE_MOTION ? 0 : 40
         },
         {
           opacity: 1,
@@ -203,7 +207,7 @@
     gsap.fromTo('.project-card',
       {
         opacity: 0,
-        y: 50
+        y: REDUCE_MOTION ? 0 : 50
       },
       {
         opacity: 1,
@@ -224,7 +228,7 @@
     gsap.fromTo('.extra-card',
       {
         opacity: 0,
-        y: 50
+        y: REDUCE_MOTION ? 0 : 50
       },
       {
         opacity: 1,
@@ -245,7 +249,7 @@
     gsap.fromTo('.contact-link',
       {
         opacity: 0,
-        scale: 0.9
+        scale: REDUCE_MOTION ? 1 : 0.9
       },
       {
         opacity: 1,
@@ -318,29 +322,28 @@
   // =============================================
   // Copy Contact Info
   // =============================================
-  function copyContactInfo() {
-    const contactInfo = `Isaac Gesiman
+  function copyContactInfo(button) {
+    const contactInfo = `Isaac Rodrigues de Medeiros
 
-GitHub: https://github.com/isaac-gesiman
+WhatsApp: (84) 99708-4078
 Email: isaac.rodmed@gmail.com
-Telefone: (84) 99708-4078`;
+GitHub: https://github.com/isaac-gesiman`;
 
-    navigator.clipboard.writeText(contactInfo).then(() => {
-      showCopyFeedback();
-    }).catch(err => {
-      console.error('Erro ao copiar: ', err);
-      // Fallback for older browsers
-      fallbackCopyText(contactInfo);
-    });
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(contactInfo).catch(err => {
+        console.error('Erro ao copiar: ', err);
+        // Fallback for older browsers
+        fallbackCopyText(contactInfo, button);
+      });
+    } else {
+      fallbackCopyText(contactInfo, button);
+    }
+    // Feedback imediato: o clipboard pode demorar ou ser bloqueado pelo navegador.
+    showCopyFeedback(button);
   }
 
-  function showCopyFeedback() {
-    const button = event.target.closest('.contact-link') || event.target;
-    if (button.tagName === 'svg') {
-      // If clicked on SVG, get parent button
-      return;
-    }
-
+  function showCopyFeedback(button) {
+    if (!button) return;
     const originalHTML = button.innerHTML;
     const originalStyle = button.getAttribute('style');
 
@@ -365,7 +368,7 @@ Telefone: (84) 99708-4078`;
     }, 2500);
   }
 
-  function fallbackCopyText(text) {
+  function fallbackCopyText(text, button) {
     // Create textarea for fallback copy
     const textarea = document.createElement('textarea');
     textarea.value = text;
@@ -376,7 +379,7 @@ Telefone: (84) 99708-4078`;
 
     try {
       document.execCommand('copy');
-      showCopyFeedback();
+      showCopyFeedback(button);
     } catch (err) {
       console.error('Fallback copy failed:', err);
       alert('Não foi possível copiar automaticamente. Por favor, copie manualmente:\n\n' + text);
@@ -407,7 +410,7 @@ Telefone: (84) 99708-4078`;
               y: offsetPosition,
               autoKill: false
             },
-            duration: 0.4,
+            duration: REDUCE_MOTION ? 0 : 0.4,
             ease: 'power2.out'
           });
         }

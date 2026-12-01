@@ -620,8 +620,28 @@ a:hover {
     padding: 1rem;
   }
 
+  .navbar .container {
+    gap: 1rem;
+  }
+
   .nav-links {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-links::-webkit-scrollbar {
     display: none;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
 
   .container {
@@ -722,3 +742,186 @@ body::before {
 .steps li { position: relative; padding-left: 2.5rem; counter-increment: passo; }
 .steps li::before { content: counter(passo); position: absolute; left: 0; color: var(--accent); font-family: var(--font-mono); }
 .proj-back { text-align: center; }
+
+/* =============================================
+   Portfólio orientado a cliente: serviços, provas e WhatsApp
+   ============================================= */
+.hero h1 {
+  font-size: clamp(1.9rem, 5vw, 3.5rem);
+  overflow-wrap: anywhere;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #25d366;
+  color: #06251a;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
+}
+
+.btn-whatsapp:hover {
+  background: #1ebc59;
+  color: #06251a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.services-grid .card h3 {
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.process-card {
+  margin: 2rem auto 0;
+  max-width: 800px;
+}
+
+.process-card h3 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.process-steps {
+  list-style: none;
+  counter-reset: etapa;
+  margin-bottom: 1.5rem;
+}
+
+.process-steps li {
+  position: relative;
+  padding: 0.6rem 0 0.6rem 2.75rem;
+  counter-increment: etapa;
+  color: var(--text-secondary);
+}
+
+.process-steps li::before {
+  content: counter(etapa);
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.process-steps strong {
+  color: var(--text-primary);
+}
+
+.whatsapp-link {
+  background: #25d366;
+  border-color: #25d366;
+  color: #06251a;
+  font-weight: 700;
+}
+
+.whatsapp-link:hover {
+  background: #1ebc59;
+  border-color: #1ebc59;
+  color: #06251a;
+}
+
+/* Evidência dos projetos: problema + atuação + prazo */
+.project-evidence {
+  max-width: 44em;
+  margin: 0 auto 2.5rem;
+  padding: 1.5rem 2rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--card-radius);
+  background: var(--bg-card);
+}
+
+.project-evidence dl {
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+}
+
+.project-evidence dt {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.project-evidence dd {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.project-screenshots {
+  max-width: 60em;
+  margin: 0 auto 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-screenshots figure {
+  margin: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  padding: 0.75rem;
+}
+
+.project-screenshots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: calc(var(--card-radius) - 6px);
+}
+
+.project-screenshots figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .services-grid,
+  .project-screenshots {
+    grid-template-columns: 1fr;
+  }
+
+  .project-evidence {
+    padding: 1.25rem;
+  }
+
+  .btn-primary,
+  .btn-whatsapp {
+    padding: 0.9rem 1.25rem;
+  }
+}

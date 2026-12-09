@@ -19,7 +19,7 @@
   const CONFIG = {
     hero: {
       titleText: 'Isaac Rodrigues de Medeiros',
-      subtitleText: 'Crio sites e automações para pequenos negócios em Mossoró, com entrega rápida e comunicação clara.'
+      subtitleText: 'Desenvolvedor Web e Automations. Crio interfaces modernas e eficientes.'
     },
     animation: {
       fadeInDuration: 1,

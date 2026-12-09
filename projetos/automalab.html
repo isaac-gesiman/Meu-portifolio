@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutomaLab | Isaac Rodrigues de Medeiros</title>
+  <meta name="description" content="AutomaLab: plataforma web interativa para aprendizagem sobre autômatos finitos (AFD e AFND), desenvolvida em grupo em 2 semanas.">
+  <link rel="stylesheet" href="../style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <noscript><style>.reveal-block,.reveal-text,.reveal-item,.section-title{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+  <nav class="navbar"><div class="container"><a class="logo" href="../index.html"><span class="logo-text">IRM</span></a><ul class="nav-links"><li><a href="../index.html#home">Início</a></li><li><a href="../index.html#about">Sobre</a></li><li><a href="../index.html#servicos">Serviços</a></li><li><a href="../index.html#projects">Projetos</a></li><li><a href="../index.html#skills">Habilidades</a></li><li><a href="../index.html#contact">Contato</a></li></ul></div></nav>
+
+  <header class="hero section proj-hero"><div class="hero-bg"></div><div class="container"><div class="hero-content">
+    <h1 id="proj-title">AutomaLab</h1>
+    <p class="subtitle proj-fade">Uma plataforma web para aprender autômatos finitos na prática.</p>
+    <div class="project-tech proj-fade"><span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span><span>Cytoscape</span><span>Zustand</span><span>Firebase</span></div>
+    <div class="proj-actions proj-fade"><a href="https://automalab-127e3.web.app/" target="_blank" rel="noopener" class="btn-primary">Ver o site no ar</a><a href="#objetivo" class="btn-secondary">Ler sobre o projeto</a><a href="https://github.com/rafaelsouza03/automalab" target="_blank" rel="noopener" class="btn-secondary">Ver no GitHub</a></div>
+  </div></div></header>
+
+  <div class="container">
+    <div class="project-evidence reveal-block">
+      <dl>
+        <dt>Objetivo</dt>
+        <dd>Criar um site para aprendizagem sobre autômatos, tornando o estudo de Teoria da Computação mais visual e interativo.</dd>
+        <dt>O que fizemos</dt>
+        <dd>Desenvolvemos em grupo uma plataforma web para criar, visualizar e simular autômatos finitos (AFD e AFND), com diagrama, tabela de transições e execução passo a passo.</dd>
+        <dt>Tecnologias</dt>
+        <dd>React 19, TypeScript, Vite, Tailwind CSS 4, Cytoscape (grafo), Zustand, Vitest, Firebase Hosting.</dd>
+        <dt>Prazo e equipe</dt>
+        <dd>2 semanas, trabalho feito em grupo.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <section id="objetivo" class="section proj-section"><div class="container">
+    <h2 class="section-title">Objetivo</h2>
+    <div class="reveal-block"><p class="reveal-text">O AutomaLab nasceu para facilitar o aprendizado sobre autômatos. A ideia é dar aos estudantes um ambiente onde possam montar, testar e entender autômatos finitos na prática, em vez de depender apenas de papel e quadro.</p></div>
+  </div></section>
+
+  <section id="sobre-projeto" class="section section-alt proj-section"><div class="container">
+    <h2 class="section-title">Sobre</h2>
+    <div class="reveal-block"><p class="reveal-text">O AutomaLab é uma plataforma web interativa para construção, simulação e compreensão matemática de autômatos finitos. O projeto foi desenvolvido em grupo, com prazo de 2 semanas, e permite montar um autômato diretamente no navegador, ver o diagrama e a tabela de transições atualizarem-se ao mesmo tempo, receber diagnóstico de inconsistências e testar palavras com explicação passo a passo. O tipo do modelo (AFD ou AFND) é identificado automaticamente a partir da estrutura montada.</p></div>
+  </div></section>
+
+  <section id="como-funciona" class="section proj-section"><div class="container">
+    <h2 class="section-title">Como funciona</h2>
+    <div class="reveal-block">
+      <p class="reveal-text">A aplicação trabalha com a quíntupla clássica da Teoria da Computação, M = (Q, Σ, δ, q0, F), e transforma cada edição em visualizações e cálculos automáticos.</p>
+      <ul class="extra-list reveal-list">
+        <li class="reveal-item">Montagem do autômato: o usuário cria estados, define o alfabeto, marca o estado inicial e os finais e adiciona transições.</li>
+        <li class="reveal-item">Diagrama e tabela sincronizados: o grafo e a tabela de transições são gerados a partir da mesma estrutura, sempre atualizados.</li>
+        <li class="reveal-item">Classificação automática: o sistema identifica se o modelo é AFD ou AFND, detectando não determinismo e transições ε.</li>
+        <li class="reveal-item">Simulação passo a passo: a cadeia é testada símbolo por símbolo, com cálculo de ε-fecho, veredito de aceitação/rejeição e explicação de cada passo.</li>
+        <li class="reveal-item">Apoio ao estudo: inclui definição formal em notação matemática, validação de problemas estruturais, biblioteca de exemplos e importação/exportação em JSON.</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="section section-alt proj-section"><div class="container">
+    <h2 class="section-title">Prints do projeto</h2>
+    <div class="project-screenshots reveal-block">
+      <figure><img src="assets/automalab-home.png" alt="Tela inicial do AutomaLab com visão geral da plataforma" loading="lazy" decoding="async"><figcaption>Página inicial apresentando a proposta da plataforma de aprendizagem sobre autômatos.</figcaption></figure>
+      <figure><img src="assets/automalab-simulacao.png" alt="Simulação de autômato no AutomaLab com diagrama e tabela de transições" loading="lazy" decoding="async"><figcaption>Ambiente de simulação com diagrama, tabela de transições e execução passo a passo.</figcaption></figure>
+      <figure><img src="assets/automalab-tela-3.png" alt="Tela do AutomaLab mostrando construção e visualização do autômato" loading="lazy" decoding="async"><figcaption>Construção e visualização do autômato na plataforma.</figcaption></figure>
+      <figure><img src="assets/automalab-tela-4.png" alt="Tela do AutomaLab com detalhes da simulação e análise do autômato" loading="lazy" decoding="async"><figcaption>Mais detalhes da simulação e análise do autômato.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section id="habilidades" class="section proj-section"><div class="container">
+    <h2 class="section-title">Habilidades demonstradas</h2>
+    <div class="reveal-block"><ul class="extra-list reveal-list">
+      <li class="reveal-item">Desenvolvimento front-end com React, TypeScript, Vite e Tailwind CSS.</li>
+      <li class="reveal-item">Modelagem de estado da aplicação com Zustand e visualização de grafos com Cytoscape.</li>
+      <li class="reveal-item">Implementação de algoritmos de Teoria da Computação (classificação AFD/AFND, ε-fecho, simulação de cadeias e validação).</li>
+      <li class="reveal-item">Trabalho em grupo, organização de tarefas e entrega de um produto funcional em 2 semanas.</li>
+      <li class="reveal-item">Publicação e disponibilização do projeto na web com Firebase Hosting.</li>
+    </ul></div>
+  </div></section>
+
+  <section class="section"><div class="container proj-back"><a href="../index.html#projects" class="btn-primary"><span>Voltar aos projetos</span></a></div></section>
+  <footer class="footer"><div class="container"><p>© 2026 Isaac Rodrigues de Medeiros. Todos os direitos reservados.</p><p class="footer-credit">Desenvolvido por Isaac Rodrigues de Medeiros e animações GSAP</p></div></footer>
+
+  <script src="../vendor/gsap.min.js"></script>
+  <script>window.gsap || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"><\/script>');</script>
+  <script src="../vendor/ScrollTrigger.min.js"></script>
+  <script>window.ScrollTrigger || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"><\/script>');</script>
+  <script src="../vendor/ScrollToPlugin.min.js"></script>
+  <script>window.ScrollToPlugin || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"><\/script>');</script>
+  <script src="../projeto.js"></script>
+</body>
+</html>

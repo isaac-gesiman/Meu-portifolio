@@ -25,7 +25,7 @@
 
   var CONFIG = {
     start: 'top 82%',
-    end: 'bottom 35%',
+    end: 'bottom 75%',
     scrub: 1,
     ease: 'none'
   };
@@ -162,7 +162,7 @@
         scrollTrigger: {
           trigger: heading,
           start: 'top 82%',
-          end: 'top 30%',
+          end: 'top 70%',
           scrub: CONFIG.scrub
         }
       }
@@ -183,8 +183,8 @@
         stagger: { each: 0.35 },
         scrollTrigger: {
           trigger: list,
-          start: 'top 82%',
-          end: 'bottom 35%',
+          start: 'top 92%',
+          end: 'bottom 85%',
           scrub: CONFIG.scrub
         }
       }
